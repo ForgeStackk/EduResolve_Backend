@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /app
 
 COPY mvnw .
@@ -12,7 +12,7 @@ COPY src ./src
 RUN ./mvnw clean package -DskipTests -P prod
 
 # Stage 2: Run (JRE only — ~200 MB smaller than JDK)
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM eclipse-temurin:25-jre-alpine AS runtime
 WORKDIR /app
 
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
